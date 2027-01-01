@@ -14,6 +14,8 @@ Bộ trò chơi giáo dục bằng tiếng Việt cho bé 3–6 tuổi. Chỉ g�
 | `tieng-con-vat.html` | Bé nghe tiếng kêu rồi chạm vào con vật đúng (đáp án là hình) |
 | `hoc-mau.html` | Học màu sắc: nghe tên màu rồi chạm bóng bay đúng màu |
 | `hinh-khoi.html` | Học hình khối: nghe tên hình rồi chạm hình đúng (tròn, vuông, tam giác, chữ nhật, sao, tim...) |
+| `bai-bien.html` | Bãi Biển Của Bé, bộ 6 trò: bắt cá theo màu, pha màu, tìm hình, xây bằng hình, lật thẻ tìm đôi, đoán bóng; tự khó dần, có giọng đọc tiếng Việt |
+| `nong-trai.html` | Nông Trại Của Bé, bộ 6 trò: to hay nhỏ, tìm vật khác loại, đoán quy luật, cho con vật ăn, tô màu, trống con vật; tự khó dần, có giọng đọc tiếng Việt |
 | `hoc-tieng-anh.html` | Từ vựng tiếng Anh cho bé 3–5 tuổi: 98 từ / 12 chủ đề (có số đếm 1–10, cảm xúc, hoạt động hằng ngày, nghề nghiệp, quần áo, phương tiện), 3 chế độ: học từ, đố vui (bé tự chọn chủ đề hoặc trộn tất cả), đếm số (chọn nhóm đồ vật, đếm hình rồi chọn số), chế độ học từ và đố vui, phát âm bằng giọng đọc tiếng Anh |
 | `so-vui.html` | Số Vui cho bé 3–5 tuổi: so sánh nhiều hơn/ít hơn, tìm số còn thiếu, cộng bằng hình (số tới 5 rồi tới 10) |
 | `tap-viet-so.html` | Tập viết số 0–9: bé tô theo nét bằng ngón tay, có chấm xanh báo điểm bắt đầu, xem mẫu, nét mảnh dần khi viết quen |
