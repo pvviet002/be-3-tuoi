@@ -60,9 +60,10 @@ body.san{background:var(--nen-trang);color:var(--muc);min-height:100vh;min-heigh
 .san .stage>.c-canh{position:absolute;z-index:0;inset:0;width:100%;height:100%;pointer-events:none}
 .c-canh{overflow:hidden}
 .c-canh svg{position:absolute;display:block}
-.c-doi{left:0;bottom:0;width:100%;height:280px}
+.c-canh .c-doi{overflow:visible;left:0;bottom:0;width:100%;height:280px}
 .c-co{left:0;top:0;width:100%;height:60px}
 .c-troi{right:2px;top:66px;width:104px;height:104px}
+@media (max-width:480px){.c-troi{width:84px;height:84px;top:62px}}
 .c-may{left:0;width:100%;height:64px}
 .c-may1{top:112px}.c-may2{top:250px;height:46px;opacity:.85}
 .san .bar{gap:10px;justify-content:flex-start}
@@ -142,13 +143,15 @@ body.san{background:var(--nen-trang);color:var(--muc);min-height:100vh;min-heigh
   .san .stage>.c-vuon,.c-canh .c-troi{display:none}.c-canh .c-doi{height:170px}
   .tron,.san .bar>a.btn,.san .bar>#back,.san .bar>#mute,.icon-btn{width:46px;height:46px;min-width:46px}
 }
-/* Khung viết cần chỗ hơn cảnh: thỏ nhỏ, đứng nép góc */
-.san.trace .stage{--co-dat:58px;--co-tho:66px}
-.san.trace .stage>.c-vuon{height:40px}
-.san.trace .c-hoa{height:36px;flex-basis:30px}.san.trace .c-hoa:nth-child(even){height:30px}
-@media (max-height:800px){.san.trace .stage{--co-dat:46px;--co-tho:56px}}
-@media (max-height:640px){.san.trace .stage{--co-dat:10px}}
-@media (orientation:landscape) and (min-width:700px){.san.trace .stage{--co-dat:20px}}
+/* Trò tập viết: khung viết cần chỗ hơn cảnh. Đang viết trên điện thoại thì thỏ đứng cạnh tên trò, nhường chân trang cho nút */
+.san.trace .stage{gap:10px;--co-dat:110px}
+@media (max-height:899px) and (orientation:portrait){
+  .san.trace .stage:not(:has(#play.hidden)){--co-dat:14px}
+  .san.trace .stage:not(:has(#play.hidden))>.c-tho{bottom:auto;top:66px;left:8px;width:60px;height:60px}
+  .san.trace .stage:not(:has(#play.hidden))>.c-vuon{display:none}
+}
+@media (max-height:640px) and (orientation:portrait){.san.trace .stage:not(:has(#play.hidden))>.c-tho{display:none}}
+@media (orientation:landscape){.san.trace .stage{--co-dat:16px;--co-tho:64px}.san.trace .stage>.c-vuon{display:none}}
 
 /* ═══ 4. Ba trò có cảnh riêng (Đếm, Sắp Xếp, Học Chữ) ═══ */
 body.canh{background:var(--nen-trang)}
@@ -177,9 +180,13 @@ body.canh{background:var(--nen-trang)}
   .card.rong .chip{width:124px;height:124px;border-radius:30px;grid-row:1/4}
   .card.rong .chip svg{width:98px;height:98px}
   .card.rong .chu{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
-  .card.rong .name{font-size:1.55rem;text-align:left}.card.rong .sub{text-align:left;font-size:.92rem;min-height:0}
+  .card.rong .name{font-size:1.42rem;text-align:left}.card.rong .sub{text-align:left;font-size:.92rem;min-height:0}
 }
 @media (max-width:699px){.card.rong .chu{display:contents}}
+.stage>.c-canh{position:absolute;inset:0;z-index:0;pointer-events:none}
+[data-tro=nha] .c-doi{height:560px}
+@media (max-width:640px){[data-tro=nha] .c-doi{height:760px}}
+.header .subtitle{color:var(--muc)}
 .header .mascot{cursor:pointer;overflow:visible}
 .header .mascot.nhay{animation:c-nhay .9s cubic-bezier(.3,1.3,.6,1)}
 .loi-tho{position:absolute;left:calc(50% + 52px);top:26px;background:#fff;border-radius:22px 22px 22px 5px;padding:8px 18px;font-weight:800;font-size:1.05rem;color:#6C56C9;white-space:nowrap;
@@ -195,18 +202,19 @@ body.canh{background:var(--nen-trang)}
 /* ═══ 6. Ghép Hình (React + Tailwind) và Toán Câu Cá ═══ */
 .ghep,.cauca{background:var(--nen-trang)!important;font-family:'Baloo 2',system-ui,sans-serif!important;color:var(--muc)}
 .ghep .font-sans,.cauca button,.cauca h1,.cauca p,.cauca span,.cauca div{font-family:'Baloo 2',system-ui,sans-serif}
-.ghep>.c-canh{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;background:var(--troi)}
+.ghep>.c-canh{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;background:var(--troi)}
+.ghep #root{position:relative;z-index:1}
 .ghep #root>div{background:none!important}
 .ghep .text-rose-600,.ghep h1,.ghep h2{color:var(--nhan-dam)!important;font-weight:800;text-shadow:0 2px 0 #fff,2px 0 0 #fff,-2px 0 0 #fff}
 .ghep .border-rose-400,.ghep .border-yellow-400{border-color:#fff!important}
 .ghep .shadow-xl{border-radius:36px;box-shadow:0 9px 0 var(--nhan-nhat),0 24px 40px rgba(40,80,130,.22)!important}
 .ghep .bg-rose-400,.ghep .bg-rose-500{background:var(--nhan)!important;border-radius:26px;box-shadow:0 7px 0 var(--nhan-dam)!important}
 .ghep .bg-gray-200{background:#FF6B57!important;color:#fff!important;border-radius:26px;box-shadow:0 7px 0 #C7412F!important}
-.ghep #root>div>button:first-child,.ghep .max-w-2xl>button{width:54px;height:54px;padding:0!important;border-radius:50%!important;font-size:0!important;color:transparent!important}
-.ghep #root>div>button:first-child{top:16px;left:16px;background:#FF6B57 var(--i-nha) center/62% no-repeat!important;box-shadow:inset 0 4px 0 rgba(255,255,255,.38),0 5px 0 #C7412F!important}
+.ghep #root>div>button,.ghep .max-w-2xl>button{width:54px;height:54px;padding:0!important;border-radius:50%!important;font-size:0!important;color:transparent!important}
+.ghep #root>div>button{top:16px;left:16px;background:#FF6B57 var(--i-nha) center/62% no-repeat!important;box-shadow:inset 0 4px 0 rgba(255,255,255,.38),0 5px 0 #C7412F!important}
 .ghep .max-w-2xl>button:first-child{background:#1F88D9 var(--i-ve) center/62% no-repeat!important;box-shadow:inset 0 4px 0 rgba(255,255,255,.38),0 5px 0 #15609C!important}
 .ghep .max-w-2xl>button:last-child{background:#FFB414 var(--i-loa) center/62% no-repeat!important;box-shadow:inset 0 4px 0 rgba(255,255,255,.38),0 5px 0 #C98300!important}
-.ghep #root>div>button:first-child svg,.ghep .max-w-2xl>button svg{display:none}
+.ghep #root>div>button svg,.ghep .max-w-2xl>button svg{display:none}
 .ghep .max-w-2xl.bg-white{border:0;border-radius:99px;padding:8px 10px;box-shadow:0 6px 0 var(--nhan-nhat),0 14px 22px rgba(40,80,130,.16)}
 .ghep .w-48.rounded-full{background-color:rgba(255,255,255,.85);border-color:var(--nhan)}
 .ghep .cursor-grab{border-color:#fff;border-radius:28px;box-shadow:0 7px 0 var(--nhan-nhat),0 14px 22px rgba(40,80,130,.18)}

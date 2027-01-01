@@ -31,11 +31,11 @@
   var W = ' stroke="#fff" stroke-width="3.5" stroke-linejoin="round"';
   function khoi(x, y, c, t) { return '<rect x="' + x + '" y="' + y + '" width="46" height="46" rx="9" fill="' + c + '"' + W + '/><text x="' + (x + 23) + '" y="' + (y + 34) + '" text-anchor="middle" font-family="Baloo 2,system-ui" font-weight="800" font-size="31" fill="#fff">' + t + '</text>'; }
   function but(c) { return '<g transform="rotate(14)"><path d="M-15 0V-96H15V0L0 24Z" fill="#F7D9A8"' + W + '/><path d="M-15-4V-104H15V-4L7 2-1-4-8 2Z" fill="' + c + '"/><path d="M-5-4V-104H5V-4L-1-4Z" fill="#fff" opacity=".35"/><path d="M-5 16 0 24 5 16Z" fill="#4A4458"/><rect x="-16" y="-122" width="32" height="20" rx="9" fill="#FF8FB4"' + W + '/></g>'; }
-  function bong(x, y, c) { return '<g transform="translate(' + x + ',' + y + ')"><path d="M0 38Q9 62-2 96" stroke="#8B85A0" stroke-width="2.5" fill="none"/><path d="M-6 42H6L0 34Z" fill="' + c + '"/><ellipse rx="29" ry="36" fill="' + c + '"' + W + '/><ellipse cx="-10" cy="-14" rx="6" ry="9" fill="#fff" opacity=".55" transform="rotate(24 -10 -14)"/></g>'; }
+  function xo(x, y, c) { return '<g transform="translate(' + x + ',' + y + ')"><path d="M-25-46A25 30 0 0 1 25-46" fill="none" stroke="#8B85A0" stroke-width="4"/><path d="M-28-48H28L22 0H-22Z" fill="#F4F1FA"' + W + '/><ellipse cy="-48" rx="28" ry="8" fill="' + c + '"' + W + '/><path d="M-27-44Q-22-16-14-22-8-28-4-12 2-2 6-24 10-40 27-44L28-49H-28Z" fill="' + c + '"/></g>'; }
   var DO = {
     dovat: '<path d="M-58-50H58L50 0H-50Z" fill="#E8A25C"' + W + '/><rect x="-64" y="-62" width="128" height="18" rx="9" fill="#C97F3B"' + W + '/><circle cx="-26" cy="-82" r="23" fill="#FF6B57"' + W + '/><path d="M-48-84Q-26-72-4-84" stroke="#fff" stroke-width="4" fill="none"/><rect x="8" y="-100" width="36" height="36" rx="7" fill="#43B97F"' + W + ' transform="rotate(10 26-82)"/><path d="m0-38 4 9 10 1-8 7 2 10-8-5-8 5 2-10-8-7 10-1Z" fill="#FFCB3D"/>',
     convat: '<path d="M-50-58 0-98 50-58V0H-50Z" fill="#E98B5B"' + W + '/><path d="M-64-52 0-106 64-52" stroke="#B9532F" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-22 0V-28A22 22 0 0 1 22-28V0Z" fill="#6B4630"/><path d="M-10-66h20M0-66v0" stroke="#fff" stroke-width="7" stroke-linecap="round"/>',
-    mau: bong(-52, -170, '#EF4444') + bong(0, -205, '#FACC15') + bong(50, -165, '#3B82F6') + '<path d="M-54-74 0-20M0-109 0-20M48-69 0-20" stroke="#8B85A0" stroke-width="2.5" fill="none"/><path d="M-16-22h32l-5 24h-22Z" fill="#E8A25C"' + W + '/>',
+    mau: xo(-46, 0, '#EF4444') + xo(46, 0, '#3B82F6') + xo(0, 8, '#FACC15'),
     hinh: '<rect x="-62" y="-50" width="50" height="50" rx="8" fill="#3B82F6"' + W + '/><rect x="-8" y="-50" width="68" height="50" rx="8" fill="#FF9A3D"' + W + '/><path d="M-36-98-8-53H-64Z" fill="#FACC15"' + W + '/><circle cx="27" cy="-77" r="25" fill="#EF4444"' + W + '/>',
     anh: '<g transform="translate(0,-150)"><path d="M-46 0A46 48 0 1 1 46 0Q40 34 14 50H-14Q-40 34-46 0Z" fill="#F0506E"' + W + '/><path d="M-16-45Q-30 0-8 50M16-45Q30 0 8 50" stroke="#FFD9DF" stroke-width="5" fill="none"/><path d="M-13 50-10 70M13 50 10 70" stroke="#8B6B4A" stroke-width="3"/><rect x="-16" y="68" width="32" height="23" rx="6" fill="#C8A15C"' + W + '/></g>',
     so: khoi(-50, -46, '#FF6FA5', '1') + khoi(2, -46, '#4FA8F5', '2') + khoi(-24, -95, '#FFB414', '3'),
@@ -55,7 +55,7 @@
       '<svg class="c-may c-may1" viewBox="-2 -14 84 54">' + may + '</svg><svg class="c-may c-may2" viewBox="-2 -14 84 54">' + may + '</svg>' +
       '<svg class="c-troi" viewBox="-70 -70 140 140"><g class="c-tia" stroke="#FFD970" stroke-width="8" stroke-linecap="round">' + tia + '</g><circle r="38" fill="#FFCB3D"/><circle cx="-12" cy="-3" r="4" fill="#7A5C00"/><circle cx="12" cy="-3" r="4" fill="#7A5C00"/><path d="M-10 9Q0 17 10 9" stroke="#7A5C00" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="-20" cy="6" r="5" fill="#FFB3C1"/><circle cx="20" cy="6" r="5" fill="#FFB3C1"/></svg>' +
       '<svg class="c-co" viewBox="0 0 920 60" preserveAspectRatio="xMidYMin slice"><path d="M-10 4Q460 48 930 4" fill="none" stroke="#fff" stroke-width="5"/><g stroke="#fff" stroke-width="2.5" stroke-linejoin="round">' + co + '</g></svg>' +
-      '<svg class="c-doi" viewBox="0 340 920 280" preserveAspectRatio="xMidYMax slice"><ellipse cx="180" cy="710" rx="540" ry="215" fill="#93DE93"/><g transform="translate(345,478) scale(1.1)">' + cay + '</g>' +
+      '<svg class="c-doi" viewBox="0 340 920 280" preserveAspectRatio="xMidYMax slice"><ellipse cx="180" cy="710" rx="540" ry="215" fill="#93DE93"/>' + (TRO === 'nha' ? '' : '<g transform="translate(345,478) scale(1.1)">' + cay + '</g>') +
       '<ellipse cx="760" cy="730" rx="580" ry="240" fill="#6FC96F"/><g transform="translate(570,532)">' + (DO[TRO] || '') + '</g><ellipse cx="460" cy="780" rx="660" ry="245" fill="#55B855"/></svg>';
     return o;
   }
@@ -111,7 +111,7 @@
     }
     nha.addEventListener('click', function (e) { if (!oBia()) return; e.stopImmediatePropagation(); e.preventDefault(); location.href = 'index.html'; }, true);
     new MutationObserver(ve).observe(bia, { attributes: true, attributeFilter: ['class'] }); ve();
-    if (!$('.scene')) { var st = $('.garden-stage'); st.insertBefore(canh(), st.firstChild); }
+    var st = $('.garden-stage') || $('.stage'); st.insertBefore(canh(), st.firstChild);
     loa.classList.add('i-loa'); to.classList.add('i-to');
     function veLoa() { var s = $('#sound-label'), tat = s ? s.textContent.trim() === '🔇' : (typeof soundOn !== 'undefined' && !soundOn); loa.classList.toggle('tat', tat); loa.setAttribute('aria-pressed', String(!tat)); }
     new MutationObserver(veLoa).observe(loa, { childList: true, characterData: true, subtree: true }); veLoa();
@@ -120,6 +120,7 @@
   }
 
   function trangChu() {
+    var st = $('.stage'); st.insertBefore(canh(), st.firstChild);
     var tho = $('.header .mascot'), dau = $('.header'), vuon = $('#vuon'), LOI = ['Chào bé!', 'Mình chơi nhé!', 'Hi hi!', 'Bé giỏi lắm!'], k = 0, hen;
     function chao() {
       choiLop(tho, 'nhay', 950); tho.classList.add('vui');
@@ -128,6 +129,9 @@
       clearTimeout(hen); hen = setTimeout(function () { c.remove(); tho.classList.remove('vui'); }, 2600);
     }
     if (tho) { tho.addEventListener('click', chao); setTimeout(chao, 900); }
+    /* Bố mẹ tắt hết trò trong một nhóm thì ẩn luôn tên nhóm */
+    function anNhom() { [].forEach.call(document.querySelectorAll('.khu'), function (k) { k.style.display = [].some.call(k.querySelectorAll('.card'), function (c) { return c.style.display !== 'none'; }) ? '' : 'none'; }); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', anNhom); else anNhom();
     if (!vuon || !window.BeTracker) return;
     /* Vườn hoa hôm nay: số câu bé trả lời đúng, đọc từ nhật ký có sẵn của khu phụ huynh */
     var d = BeTracker.load(BeTracker.PK, {})[BeTracker.dayKey()] || {}, n = 0, g, i, t = '';

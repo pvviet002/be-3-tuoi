@@ -46,14 +46,6 @@ a:focus-visible { outline:4px dashed var(--grape); outline-offset:4px; }
 }
 @keyframes stageIn { from { transform:translateY(26px) scale(.97); opacity:0; } }
 
-.scene { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-.drift-slow { animation:drift 70s linear infinite; }
-.drift-fast { animation:drift 46s linear infinite; animation-delay:-18s; }
-@keyframes drift { from{transform:translateX(-16%);} to{transform:translateX(112%);} }
-.rays { animation:spin 30s linear infinite; transform-origin:center; transform-box:fill-box; }
-@keyframes spin { to{transform:rotate(360deg);} }
-.flutter { animation:flutter 7s ease-in-out infinite alternate; }
-@keyframes flutter { from{transform:translate(0,0) rotate(-4deg);} to{transform:translate(14px,-18px) rotate(6deg);} }
 
 /* ─── Đầu trang ─── */
 .header { position:relative; z-index:10; display:flex; flex-direction:column; align-items:center; padding:20px 16px 6px; }
@@ -136,7 +128,7 @@ a:focus-visible { outline:4px dashed var(--grape); outline-offset:4px; }
 @keyframes blink { 0%,93%,100%{transform:scaleY(1);} 95.5%,97.5%{transform:scaleY(.06);} }
 
 @media (prefers-reduced-motion: reduce) {
-    .drift-slow,.drift-fast,.rays,.flutter,.mascot,.eye,.card { animation:none !important; }
+    .mascot,.eye,.card { animation:none !important; }
 }
 </style>
 <link rel="stylesheet" href="chung.css">
@@ -144,41 +136,6 @@ a:focus-visible { outline:4px dashed var(--grape); outline-offset:4px; }
 </head>
 <body data-tro="nha">
 <div class="stage">
-
-    <!-- BỐI CẢNH -->
-    <svg class="scene" viewBox="0 0 920 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <defs>
-            <g id="cloud"><path d="M20 36 a14 14 0 0 1 2-28 a19 19 0 0 1 36-4 a13 13 0 0 1 10 32 z" fill="#fff"/></g>
-            <g id="tree"><rect x="-5" y="26" width="10" height="26" rx="5" fill="#B07B4C"/>
-                <circle cx="-14" cy="14" r="17" fill="#5FBF5F"/><circle cx="14" cy="14" r="17" fill="#6FCB6F"/>
-                <circle cx="0" cy="-2" r="19" fill="#7DD87D"/><circle cx="-6" cy="8" r="3" fill="#FF6FA5"/><circle cx="10" cy="2" r="3" fill="#FFCB3D"/></g>
-            <g id="flower"><rect x="-1.6" y="0" width="3.2" height="16" rx="1.6" fill="#4CA96B"/>
-                <g fill="#FF6FA5"><circle cx="0" cy="-4" r="4.4"/><circle cx="-4.8" cy="0" r="4.4"/><circle cx="4.8" cy="0" r="4.4"/><circle cx="-3" cy="4.4" r="4.4"/><circle cx="3" cy="4.4" r="4.4"/></g>
-                <circle cx="0" cy="0.6" r="3.4" fill="#FFCB3D"/></g>
-        </defs>
-        <g transform="translate(824,72)">
-            <g class="rays" stroke="#FFD970" stroke-width="8" stroke-linecap="round" opacity=".9">
-                <line y1="-50" y2="-64"/><line y1="50" y2="64"/><line x1="-50" x2="-64"/><line x1="50" x2="64"/>
-                <line x1="-36" y1="-36" x2="-46" y2="-46"/><line x1="36" y1="36" x2="46" y2="46"/><line x1="-36" y1="36" x2="-46" y2="46"/><line x1="36" y1="-36" x2="46" y2="-46"/></g>
-            <circle r="38" fill="var(--sun)"/><circle cx="-12" cy="-3" r="4" fill="#7A5C00"/><circle cx="12" cy="-3" r="4" fill="#7A5C00"/>
-            <path d="M-10 9 Q0 17 10 9" stroke="#7A5C00" stroke-width="4" fill="none" stroke-linecap="round"/>
-            <circle cx="-20" cy="6" r="5" fill="#FFB3C1"/><circle cx="20" cy="6" r="5" fill="#FFB3C1"/></g>
-        <g class="drift-slow" opacity=".95"><use href="#cloud" x="40" y="66" transform="scale(1.15)"/></g>
-        <g class="drift-fast" opacity=".8"><use href="#cloud" x="150" y="150" transform="scale(.8)"/></g>
-        <g><path d="M-10 24 Q 230 72 460 56 Q 690 40 930 82" fill="none" stroke="#FFFFFFAA" stroke-width="5"/>
-            <g stroke="#fff" stroke-width="2.5" stroke-linejoin="round">
-                <path d="M60 40 l13 30 l14 -26" fill="#FF6FA5"/><path d="M155 54 l13 30 l14 -27" fill="#FFCB3D"/>
-                <path d="M250 60 l13 30 l14 -28" fill="#43B97F"/><path d="M345 60 l13 30 l14 -29" fill="#4FA8F5"/>
-                <path d="M440 56 l13 30 l14 -30" fill="#8D79E6"/><path d="M535 50 l13 30 l14 -29" fill="#FF9A3D"/>
-                <path d="M630 46 l13 31 l14 -28" fill="#FF6FA5"/><path d="M725 46 l13 31 l14 -27" fill="#FFCB3D"/><path d="M820 52 l13 31 l14 -26" fill="#43B97F"/></g></g>
-        <ellipse cx="180" cy="710" rx="540" ry="215" fill="var(--hill-1)"/>
-        <ellipse cx="760" cy="730" rx="580" ry="240" fill="var(--hill-2)"/>
-        <ellipse cx="460" cy="780" rx="660" ry="245" fill="var(--hill-3)"/>
-        <use href="#tree" x="90" y="474"/><use href="#tree" x="838" y="490" transform="scale(.8)" opacity=".95"/>
-        <use href="#flower" x="210" y="566"/><use href="#flower" x="690" y="578" transform="scale(.85)"/><use href="#flower" x="786" y="596" transform="scale(.7)"/>
-        <g class="flutter" transform="translate(220,214)"><ellipse cx="-6" cy="0" rx="7" ry="10" fill="#FFB3C9" transform="rotate(-20)"/>
-            <ellipse cx="6" cy="0" rx="7" ry="10" fill="#FF8FB4" transform="rotate(20)"/><rect x="-1.6" y="-8" width="3.2" height="16" rx="1.6" fill="#4A4458"/></g>
-    </svg>
 
     <!-- ĐẦU TRANG -->
     <div class="header">
