@@ -63,9 +63,10 @@ body.san{background:var(--nen-trang);color:var(--muc);min-height:100vh;min-heigh
 .c-canh .c-doi{overflow:visible;left:0;bottom:0;width:100%;height:280px}
 .c-co{left:0;top:0;width:100%;height:60px}
 .c-troi{right:2px;top:66px;width:104px;height:104px}
-@media (max-width:480px){.c-troi{width:84px;height:84px;top:62px}}
-.c-may{left:0;width:100%;height:64px}
-.c-may1{top:112px}.c-may2{top:250px;height:46px;opacity:.85}
+@media (max-width:640px){.c-troi{width:68px;height:68px;top:60px}}
+/* Mây trôi sát hàng cờ, phía trên tên trò, nên không bao giờ nằm sau chữ */
+.c-may{left:0;width:100%;height:42px}
+.c-may1{top:30px}.c-may2{top:42px;height:30px;opacity:.85}
 .san .bar{gap:10px;justify-content:flex-start}
 .san .bar>.score{margin-left:auto}
 .san h1{font-size:clamp(1.6rem,6.4vw,2.7rem);font-weight:800;line-height:1.05;letter-spacing:.01em;color:var(--nhan-dam);
@@ -140,7 +141,7 @@ body.san{background:var(--nen-trang);color:var(--muc);min-height:100vh;min-heigh
 }
 @media (max-height:640px){
   .san .stage{--co-dat:12px;--co-tho:62px}
-  .san .stage>.c-vuon,.c-canh .c-troi{display:none}.c-canh .c-doi{height:170px}
+  .san .stage>.c-vuon,.c-canh .c-troi,.c-canh .c-may{display:none}.c-canh .c-doi{height:170px}
   .tron,.san .bar>a.btn,.san .bar>#back,.san .bar>#mute,.icon-btn{width:46px;height:46px;min-width:46px}
 }
 /* Trò tập viết: khung viết cần chỗ hơn cảnh. Đang viết trên điện thoại thì thỏ đứng cạnh tên trò, nhường chân trang cho nút */
