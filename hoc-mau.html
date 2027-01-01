@@ -6,7 +6,7 @@
 <title>Học Màu Sắc — Bé chạm bóng bay đúng màu</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#5CD6D0">
+<meta name="theme-color" content="#8ED1FF">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--teal:#1FA9A3;--teal-deep:#168581;--leaf-deep:#2E9A64;--berry:#E84D89;--sun:#FFCB3D;--ink:#4A4458}
@@ -49,9 +49,12 @@ h1{font-size:clamp(1.3rem,5vw,2rem);color:var(--teal-deep);text-shadow:0 2px 0 #
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <link rel="stylesheet" href="fit.css">
+<link rel="stylesheet" href="chung.css">
 <script src="tracker.js"></script>
+<script src="giong-ds.js"></script>
+<script src="giong.js"></script>
 </head>
-<body>
+<body class="san" data-tro="mau">
 <main class="stage">
   <div class="bar">
     <a class="btn" href="index.html" aria-label="Về trang chủ">🏠 Về nhà</a>
@@ -77,17 +80,8 @@ const $ = id => document.getElementById(id);
 let score = 0, current = null, locked = false, muted = false, recent = [];
 try { muted = localStorage.getItem('colorMuted') === '1'; } catch(e){}
 
-let viVoice = null;
-function loadVoice(){ viVoice = (speechSynthesis.getVoices()||[]).find(v=>/^vi/i.test(v.lang)) || null; }
-if ('speechSynthesis' in window){ loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
-function say(text, onend){
-  if (muted || !('speechSynthesis' in window)) { if (onend) onend(); return; }
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'vi-VN'; if (viVoice) u.voice = viVoice; u.rate = .8; u.pitch = 1.2;
-  if (onend) u.onend = onend;
-  speechSynthesis.speak(u);
-}
+/* ── Giọng đọc: giong.js phát câu thu sẵn ── */
+function say(text, onend){ if (muted) { if (onend) onend(); return; } BeGiong.noi(text, onend); }
 let ac = null;
 function beep(ok){
   if (muted) return;
@@ -160,9 +154,10 @@ function answer(btn, ok){
 }
 $('ask').onclick = () => { if (current) say(question()); };
 function renderMute(){ $('mute').textContent = muted ? '🔇 Âm thanh: Tắt' : '🔊 Âm thanh: Bật'; $('mute').setAttribute('aria-pressed', muted); }
-$('mute').onclick = () => { muted = !muted; try{localStorage.setItem('colorMuted', muted?'1':'0');}catch(e){}; if (muted && 'speechSynthesis' in window) speechSynthesis.cancel(); renderMute(); };
+$('mute').onclick = () => { muted = !muted; try{localStorage.setItem('colorMuted', muted?'1':'0');}catch(e){}; if (muted) BeGiong.im(); renderMute(); };
 renderMute(); newRound();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
+<script src="chung.js"></script>
 </body>
 </html>

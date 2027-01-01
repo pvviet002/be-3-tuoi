@@ -165,9 +165,12 @@ button:focus-visible { outline:4px dashed var(--grape); outline-offset:3px; bord
     .drift-slow,.drift-fast,.rays,.flutter,.home-mascot,.play-mascot,.toy-float,.eye,.grab-ring { animation:none !important; }
 }
 </style>
+<link rel="stylesheet" href="chung.css">
 <script src="tracker.js"></script>
+<script src="giong-ds.js"></script>
+<script src="giong.js"></script>
 </head>
-<body>
+<body class="canh" data-tro="loai">
 <div class="stage">
     <!-- BỐI CẢNH -->
     <svg class="scene" viewBox="0 0 880 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -237,7 +240,7 @@ button:focus-visible { outline:4px dashed var(--grape); outline-offset:3px; bord
                 <span class="mode-name" style="color:var(--blue-deep)">Kích Thước</span><span class="mode-sub">To · Nhỏ</span>
             </button>
         </div>
-        <div class="tip"><svg viewBox="0 0 24 24" fill="none"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="#fff"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Bật loa để nghe cô hướng dẫn nhé!</div>
+        <div class="tip"><svg viewBox="0 0 24 24" fill="none"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="#fff"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Bật loa để nghe thầy hướng dẫn nhé!</div>
     </div>
 
     <!-- MÀN CHƠI -->
@@ -281,11 +284,10 @@ const sfx = {
     sparkle:()=>{ tone('sine',880,null,.2,.22); tone('sine',1174,null,.2,.22,.07); },
     fanfare:()=>[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone('triangle',f,null,.26,.3,i*.09)),
 };
-function toggleSound(){ soundOn=!soundOn; renderIcons(); if(!soundOn&&'speechSynthesis'in window)speechSynthesis.cancel(); if(soundOn){ensureAudio();sfx.click();} save('sort-sound',soundOn?'1':'0'); }
+function toggleSound(){ soundOn=!soundOn; renderIcons(); if(!soundOn)BeGiong.im(); if(soundOn){ensureAudio();sfx.click();} save('sort-sound',soundOn?'1':'0'); }
 function save(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 function load(k){try{return localStorage.getItem(k);}catch(e){return null;}}
-function playTTS(text){ return new Promise(res=>{ if(soundOn&&'speechSynthesis'in window){ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='vi-VN'; u.rate=.85; u.pitch=1.15; const vs=speechSynthesis.getVoices(); const vi=vs.find(v=>v.lang==='vi-VN'&&v.name.includes('Premium'))||vs.find(v=>v.lang==='vi-VN'); if(vi)u.voice=vi; u.onend=res; u.onerror=res; speechSynthesis.speak(u); setTimeout(res,7000);} else setTimeout(res,soundOn?800:200); }); }
-if('speechSynthesis'in window){ speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices(); }
+function playTTS(text){ return new Promise(res=>{ if(soundOn) BeGiong.noi(text,res); else setTimeout(res,600); }); }   /* giong.js phát câu thu sẵn */
 
 /* ═══ ICON ═══ */
 const ICONS = {
@@ -381,7 +383,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 });
 function addStar(){ stars++; document.getElementById('star-display').innerText=stars; save('sort-stars',String(stars)); }
 function showScreen(name){ ['home','play'].forEach(s=>document.getElementById('screen-'+s).classList.toggle('hidden', s!==name)); document.getElementById('beads').classList.toggle('hidden', name!=='play'); document.getElementById('done-overlay').classList.add('hidden'); }
-function goHome(){ ensureAudio();sfx.click(); if('speechSynthesis'in window)speechSynthesis.cancel(); showScreen('home'); }
+function goHome(){ ensureAudio();sfx.click(); BeGiong.im(); showScreen('home'); }
 function renderBeads(){ const b=document.getElementById('beads'); b.innerHTML=''; for(let i=0;i<ROUNDS;i++){ const d=document.createElement('div'); d.className='bead'+(i<roundIdx?' on':''); b.appendChild(d); } }
 
 function startGame(m){ ensureAudio(); sfx.click(); mode=m; roundIdx=0; showScreen('play'); renderBeads(); setupBins(); nextRound(true); }
@@ -490,5 +492,6 @@ function toggleFullScreen(){
 }
 ['fullscreenchange','webkitfullscreenchange','mozfullscreenchange','MSFullscreenChange'].forEach(evt=>{ document.addEventListener(evt,()=>{ isFull=!!(document.fullscreenElement||document.webkitFullscreenElement||document.mozFullScreenElement||document.msFullscreenElement); renderIcons(); }); });
 </script>
+<script src="chung.js"></script>
 </body>
 </html>

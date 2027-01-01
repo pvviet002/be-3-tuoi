@@ -50,15 +50,18 @@ h1{font-size:clamp(1.4rem,5vw,2rem);color:var(--blue-deep);text-shadow:0 2px 0 #
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <link rel="stylesheet" href="fit.css">
+<link rel="stylesheet" href="chung.css">
 <script src="tracker.js"></script>
+<script src="giong-ds.js"></script>
+<script src="giong.js"></script>
 </head>
-<body>
+<body class="san" data-tro="dovat">
 <main class="stage">
   <div class="bar">
     <a class="btn" href="index.html" aria-label="Về trang chủ">🏠 Về nhà</a>
-    <h1>Bé Học Đồ Vật</h1>
     <span class="score" id="score" aria-live="polite">⭐ 0</span>
   </div>
+  <h1>Bé Học Đồ Vật</h1>
   <p class="prompt">Đây là cái gì nhỉ?</p>
   <div class="picture" id="picture" role="img" aria-label="Đồ vật cần đoán"></div>
   <p class="hint">Chạm vào hình để nghe lại 🔊</p>
@@ -82,16 +85,8 @@ let score = 0, current = null, locked = false, muted = false, bag = [];
 try { muted = localStorage.getItem('doVatMuted') === '1'; } catch(e){}
 
 /* Giọng đọc tiếng Việt (nếu thiết bị hỗ trợ) */
-let viVoice = null;
-function loadVoice(){ viVoice = (speechSynthesis.getVoices()||[]).find(v=>/^vi/i.test(v.lang)) || null; }
-if ('speechSynthesis' in window){ loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
-function say(text){
-  if (muted || !('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'vi-VN'; if (viVoice) u.voice = viVoice; u.rate = .85; u.pitch = 1.15;
-  speechSynthesis.speak(u);
-}
+/* ── Giọng đọc: giong.js phát câu thu sẵn ── */
+function say(text, onend){ if (muted) { if (onend) onend(); return; } BeGiong.noi(text, onend); }
 /* Tiếng bíp nhỏ */
 let ac = null;
 function beep(ok){
@@ -151,9 +146,10 @@ function answer(btn, ok){
 }
 $('picture').onclick = () => { if (current){ say(current[1]); $('picture').classList.remove('bounce'); void $('picture').offsetWidth; $('picture').classList.add('bounce'); } };
 function renderMute(){ $('mute').textContent = muted ? '🔇 Âm thanh: Tắt' : '🔊 Âm thanh: Bật'; $('mute').setAttribute('aria-pressed', muted); }
-$('mute').onclick = () => { muted = !muted; try{localStorage.setItem('doVatMuted', muted?'1':'0');}catch(e){}; if (muted && 'speechSynthesis' in window) speechSynthesis.cancel(); renderMute(); };
+$('mute').onclick = () => { muted = !muted; try{localStorage.setItem('doVatMuted', muted?'1':'0');}catch(e){}; if (muted) BeGiong.im(); renderMute(); };
 renderMute(); newRound();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
+<script src="chung.js"></script>
 </body>
 </html>

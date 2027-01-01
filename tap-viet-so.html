@@ -6,7 +6,7 @@
 <title>Tập Viết Số — Bé tô theo nét số</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#C026D3">
+<meta name="theme-color" content="#8ED1FF">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--p:#C026D3;--p-deep:#86198F;--edge:#EBC4F2;--leaf:#2E9A64;--sun:#FFCB3D;--ink:#4A4458;--soft:#8B85A0;--berry:#E84D89}
@@ -60,9 +60,12 @@ h1{font-size:clamp(1.3rem,5vw,2rem);color:var(--p-deep);text-shadow:0 2px 0 #fff
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <link rel="stylesheet" href="fit.css">
+<link rel="stylesheet" href="chung.css">
 <script src="tracker.js"></script>
+<script src="giong-ds.js"></script>
+<script src="giong.js"></script>
 </head>
-<body class="trace">
+<body class="san trace" data-tro="vietso">
 <main class="stage">
   <div class="bar">
     <a class="btn" href="index.html" id="home" aria-label="Về trang chủ">🏠 Về nhà</a>
@@ -115,17 +118,8 @@ const DIGITS = {
 let muted = false, cur = 0, strokes = [], si = 0, finished = false, demoing = false, down = false, score = 0;
 try { muted = localStorage.getItem('writeMuted') === '1'; } catch(e){}
 
-/* ── Giọng đọc + tiếng bíp ── */
-let viVoice = null;
-function loadVoice(){ viVoice = (speechSynthesis.getVoices()||[]).find(v=>/^vi/i.test(v.lang)) || null; }
-if ('speechSynthesis' in window){ loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
-function say(text){
-  if (muted || !('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'vi-VN'; if (viVoice) u.voice = viVoice; u.rate = .8; u.pitch = 1.2;
-  speechSynthesis.speak(u);
-}
+/* ── Giọng đọc: giong.js phát câu thu sẵn ── */
+function say(text, onend){ if (muted) { if (onend) onend(); return; } BeGiong.noi(text, onend); }
 let ac = null;
 function beep(freq){
   if (muted) return;
@@ -160,7 +154,7 @@ function show(name){
   $('back').classList.toggle('hidden', name === 'pick');
   $('home').classList.toggle('hidden', name !== 'pick');
   $('score').classList.toggle('hidden', name !== 'play');
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  BeGiong.im();
   if (name === 'pick') renderPick();
 }
 $('back').onclick = () => show('pick');
@@ -260,7 +254,7 @@ function success(){
     s.style.setProperty('--dx', (Math.random()*300 - 150) + 'px'); s.style.setProperty('--dy', (Math.random()*-260 - 20) + 'px');
     document.body.appendChild(s); setTimeout(() => s.remove(), 1200);
   }
-  say(p + ' Bé đã viết được số ' + NUM[cur] + '.');
+  say(p + ' Bé đã viết được rồi! Đây là số ' + NUM[cur] + '.');
 }
 
 /* ── Nút: xem mẫu, viết lại, số tiếp theo ── */
@@ -282,7 +276,7 @@ $('demo').onclick = () => {
   };
   hideStarts(); runStroke();
 };
-function openDigitKeepSpeech(){ if ('speechSynthesis' in window) speechSynthesis.cancel(); strokes.forEach(s => { s.idx = 0; s.prog.setAttribute('stroke-dashoffset', s.len); }); si = 0; }
+function openDigitKeepSpeech(){ BeGiong.im(); strokes.forEach(s => { s.idx = 0; s.prog.setAttribute('stroke-dashoffset', s.len); }); si = 0; }
 function hideStarts(){ strokes.forEach((_, i) => $('start' + i).style.display = 'none'); }
 function showStarts(){ strokes.forEach((_, i) => $('start' + i).style.display = i === 0 ? '' : 'none'); }
 $('retry').onclick = () => openDigit(cur);
@@ -290,9 +284,10 @@ $('next').onclick = () => { const i = ORDER.indexOf(cur); openDigit(ORDER[(i + 1
 $('ask').onclick = () => say('Bé viết số ' + NUM[cur] + ' nhé! Đặt ngón tay vào chấm xanh rồi kéo theo đường chấm.');
 
 function renderMute(){ $('mute').textContent = muted ? '🔇 Âm thanh: Tắt' : '🔊 Âm thanh: Bật'; $('mute').setAttribute('aria-pressed', muted); }
-$('mute').onclick = () => { muted = !muted; try { localStorage.setItem('writeMuted', muted ? '1' : '0'); } catch(e){}; if (muted && 'speechSynthesis' in window) speechSynthesis.cancel(); renderMute(); };
+$('mute').onclick = () => { muted = !muted; try { localStorage.setItem('writeMuted', muted ? '1' : '0'); } catch(e){}; if (muted) BeGiong.im(); renderMute(); };
 renderMute(); show('pick');
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
+<script src="chung.js"></script>
 </body>
 </html>

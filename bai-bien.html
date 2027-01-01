@@ -68,6 +68,8 @@ body { background: #2fb9c6; color: #0b4f6c; font: 600 17px/1.5 'Baloo 2', 'Nunit
 @media (max-width: 480px) { #bang dl { grid-template-columns: minmax(0, 1fr); gap: 0; } #bang dd { margin-bottom: 8px; } }
 </style>
 <script src="tracker.js"></script>
+<script src="giong-ds.js"></script>
+<script src="giong.js"></script>
 </head>
 <body>
 <svg id="san" role="application" aria-label="Trò chơi Bãi biển của bé"></svg>
@@ -282,38 +284,13 @@ const TIENG = {
   mung: () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => not(f, i * .12, .36, 'triangle', .9))
 };
 
-const maDoc = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window ? window.speechSynthesis : null;
-let giongViet = null, luot = 0, cauGiu = null;
-function timGiong() {
-  if (!maDoc) return;
-  const ds = maDoc.getVoices().filter(v => /^vi([-_]|$)/i.test(v.lang));
-  const diem = v => (/natural|premium|enhanced|nâng cao/i.test(v.name) ? 4 : 0) + (/hoai|linh|female|nữ/i.test(v.name) ? 2 : 0) + (v.localService ? 1 : 0);
-  giongViet = ds.sort((a, b) => diem(b) - diem(a))[0] || null;
-  if (typeof veBangBoMe === 'function') veBangBoMe();
-}
-if (maDoc) { timGiong(); try { maDoc.addEventListener('voiceschanged', timGiong); } catch { maDoc.onvoiceschanged = timGiong; } }
-
-// Danh sách giọng có khi đến muộn: lúc danh sách còn rỗng thì cứ thử đọc
-const cachDoc = () => !cai.giong ? '' : giongViet ? 'may' : maDoc && !maDoc.getVoices().length ? 'may' : '';
-function im() { luot++; try { maDoc?.cancel(); } catch { } }
-// Đọc một câu. Luôn kết thúc, kể cả khi máy không đọc được, để trò chơi không bị kẹt.
+let luot = 0;
+function im() { luot++; BeGiong.im(); }
+// Đọc một câu (giong.js phát câu thu sẵn). Luôn kết thúc, kể cả khi thiếu tệp, để trò chơi không bị kẹt.
 function doc(cau) {
-  const cach = cachDoc(), ban = maDoc && (maDoc.speaking || maDoc.pending);
   im();
-  const l = luot, toiDa = 900 + cau.length * 105;
-  if (!cach) return doi(900);
-  return new Promise(xong => {
-    const het = setTimeout(xong, toiDa), ket = () => { clearTimeout(het); xong(); };
-    const noi = () => {
-      if (l !== luot) return ket();
-      const u = new SpeechSynthesisUtterance(cau);
-      u.lang = 'vi-VN'; if (giongViet) u.voice = giongViet;
-      u.rate = .88; u.pitch = 1.1; u.onend = ket; u.onerror = ket;
-      cauGiu = u; // giữ tham chiếu, Safari có lúc dọn mất câu đang đọc
-      try { maDoc.resume(); maDoc.speak(u); } catch { ket(); }
-    };
-    ban ? setTimeout(noi, 80) : noi(); // Safari bỏ câu mới nếu gọi ngay sau khi hủy câu cũ
-  });
+  if (!cai.giong) return doi(900);
+  return new Promise(xong => { const het = setTimeout(xong, 1500 + cau.length * 130); BeGiong.noi(cau, () => { clearTimeout(het); xong(); }); });
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) im(); else if (loa) moLoa(); });
 // ===== 3. SÂN KHẤU: KHUNG CẢNH, BỐ CỤC, NÚT BẤM =====
@@ -403,7 +380,7 @@ const voSo = on => `<path d="M0,10C-16,8 -18,-10 -9,-10C-7,-14 7,-14 9,-10C18,-1
 
 function thanh(n, i, xong) {
   const b = bo(), y = b.bar / 2 + 2, x = b.le + 30, kc = Math.min(40, (W - 190) / n);
-  return dat(x, y, 1, nut('ve-nha', 'Về bãi biển', 36, phao('#ff6b57') + iNha)) + dat(W - x, y, 1, nut('nghe-lai', 'Nghe lại', 36, phao('#ffc914') + iLoa))
+  return dat(x, y, 1, nut('ve-nha', 'Về bãi biển', 36, phao('#1f88d9') + iVe)) + dat(W - x, y, 1, nut('nghe-lai', 'Nghe lại', 36, phao('#ffc914') + iLoa))
     + [...Array(n)].map((_, k) => dat(W / 2 + (k - (n - 1) / 2) * kc, y, Math.min(1.15, kc / 32), voSo(k < i || xong))).join('');
 }
 // Rùa đứng cạnh bong bóng lời mời; trả về chỗ đặt hình mẫu
@@ -455,10 +432,10 @@ const TRO = {
     },
     async cham(a, s) {
       const i = +a; if (s.bat.includes(i)) return;
-      if (s.ca[i] !== s.dich) return chua('ca:' + a, `Đây là ${MAU[s.ca[i]][1]}. Bé tìm ${MAU[s.dich][1]} nhé!`);
+      if (s.ca[i] !== s.dich) return chua('ca:' + a, `Đây là ${MAU[s.ca[i]][1]}. Con cá nào ${MAU[s.dich][1]}?`);
       s.bat.push(i);
       if (s.bat.length < s.can) { TIENG.khop(); veLai(); doc(`${SO[s.bat.length]} con!`); return; }
-      thang(s, `${khen()} Cá ${MAU[s.dich][1]}!`);
+      thang(s, `${khen()} Đây là ${MAU[s.dich][1]}.`);
     },
     goiY: s => s.ca.map((m, i) => m === s.dich && !s.bat.includes(i) ? 'ca:' + i : '').filter(Boolean)
   },
@@ -492,9 +469,9 @@ const TRO = {
       const [a, b] = s.coc, kq = pha(a, b), dot = phien;
       khoa = true; await doi(350); if (dot !== phien) return;
       s.ra = kq; TIENG.khop(); veLai();
-      if (kq === s.dich) return thang(s, `${hoa(MAU[a][1])} với ${MAU[b][1]} ra ${MAU[kq][1]}! ${khen()}`);
+      if (kq === s.dich) return thang(s, `${hoa(MAU[CONG[kq][0]][1])} với ${MAU[CONG[kq][1]][1]} ra ${MAU[kq][1]}! ${khen()}`);
       cur.sai++; s.mach = true;
-      await doc(a === b ? `Vẫn là ${MAU[a][1]}. Bé thêm màu khác nhé!` : `Ra ${MAU[kq][1]} rồi! Bây giờ mình pha ${MAU[s.dich][1]} nhé!`); await doi(300);
+      await doc(a === b ? `Vẫn là ${MAU[a][1]}. Bé thêm màu khác nhé!` : `Ra ${MAU[kq][1]} rồi! Bé pha ra ${MAU[s.dich][1]} nhé!`); await doi(300);
       if (dot !== phien) return;
       s.coc = []; s.ra = null; khoa = false; veLai(); henGoiY(2500);
     },
@@ -521,7 +498,7 @@ const TRO = {
           `<ellipse cy="47" rx="40" ry="8" fill="#a8702a" fill-opacity=".3"/><g ${nhun(i)}>${ve(v)}${s.xong && v === s.vat ? `<path class="vienSang" d="${vien(s.dich, ...VIENVAT[v])}" transform="translate(0,${VIENVAT[v][2] || 0})" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" pathLength="100"/>` : ''}</g>`, s.xong && v !== s.vat ? 'mo' : ''))).join('');
     },
     async cham(v, s) {
-      if (v !== s.vat) return chua('vat:' + v, `Đây là ${VAT[v][0].toLowerCase()}. Bé tìm ${HINH[s.dich]} nhé!`);
+      if (v !== s.vat) return chua('vat:' + v, `Đây là ${VAT[v][0].toLowerCase()}. Cái nào giống ${HINH[s.dich]}?`);
       thang(s, `${khen()} ${VAT[v][0]} giống ${HINH[s.dich]}!`);
     },
     goiY: s => ['vat:' + s.vat]
@@ -616,7 +593,7 @@ const TRO = {
     },
     async cham(v, s) {
       if (v !== s.dich) return chua('ai:' + v, `Đây là ${VAT[v][0].toLowerCase()}. Bé nhìn lại cái bóng nhé!`);
-      thang(s, `${khen()} Bóng của ${VAT[v][0].toLowerCase()}!`);
+      thang(s, `${khen()} Đây là ${VAT[v][0].toLowerCase()}.`);
     },
     goiY: s => ['ai:' + s.dich]
   }
@@ -676,7 +653,7 @@ function veLai() {
 function veNha() {
   const nn = ngang(), dau = nn ? Math.max(54, H * .17) : H * .15, day = Math.max(nn ? 40 : 84, H * (nn && W > H * 1.9 ? .1 : .145)), co = Math.min(nn ? H * .105 : (W - 96) * .119, 64);
   const g = luoi(6, { x: 10, y: dau, w: W - 20, h: H - dau - day }, 1.22, 270), q = g.o / 118, rs = Math.min(1.5, (nn && W > H * 1.9 ? H * .24 : day * .98) / 145);
-  return canh('nha') + dat(bo().le + 28, Math.max(34, dau * .62 - co * .12), .9, nut('ve-san', 'Về Sân Chơi Của Bé', 36, phao('#1f88d9') + iVe))
+  return canh('nha') + dat(bo().le + 28, Math.max(34, dau * .62 - co * .12), .9, nut('ve-san', 'Về Sân Chơi Của Bé', 36, phao('#ff6b57') + iNha))
     + `<text x="${nn ? W / 2 : bo().le + 67}" y="${dau * .62 + co * .2}" font-size="${co}" ${nn ? 'text-anchor="middle"' : ''} class="ten" fill="#0b4f6c">Bãi biển của bé</text>`
     + THU_TU.map((id, i) => {
       const t = TRO[id];
@@ -693,7 +670,7 @@ function veMung() {
   const rs = nn ? Math.min(H * .68, W * .4) / 150 : Math.min(W / 190, H * .42 / 150), y = H * (nn ? .5 : .42);
   return canh('bo') + [...Array(34)].map((_, i) => `<g class="roi" style="animation-delay:-${(i * .37 % 3).toFixed(2)}s"><g transform="translate(${(i * 61.8 % 100) / 100 * W},${(i * i * 7.3 % 100) / 100 * H}) rotate(${i * 47}) scale(${.22 * u})">${i % 3 ? `<path d="${vien(['tron', 'sao', 'tim', 'vuong'][i % 4], 90, 90)}" fill="${c[i % 7][0]}"/>` : `<g transform="scale(4)">${voSo(true)}</g>`}</g></g>`).join('')
     + dat(W / 2, y, rs, `<ellipse cy="76" rx="44" ry="8" fill="#a8702a" fill-opacity=".35"/><g class="nhayMai">${banRua(true)}</g>`)
-    + dat(W / 2 - (nn ? W * .3 : 82 * u), nn ? H * .62 : H * .8, 1.5 * Math.min(u, 1.7), nut('ve-nha', 'Về bãi biển', 34, phao('#ff6b57') + iNha))
+    + dat(W / 2 - (nn ? W * .3 : 82 * u), nn ? H * .62 : H * .8, 1.5 * Math.min(u, 1.7), nut('ve-nha', 'Về bãi biển', 34, phao('#1f88d9') + iVe))
     + dat(W / 2 + (nn ? W * .3 : 70 * u), nn ? H * .62 : H * .8, 2 * Math.min(u, 1.7), nut('choi-tiep', 'Chơi tiếp', 34, phao('#2fa84f') + iLai, 'moiCham'));
 }
 
@@ -807,10 +784,8 @@ function moBang() { im(); veBangBoMe(); bang.hidden = false; document.getElement
 function dongBang() { bang.hidden = true; im(); veLai(); }
 function veBangBoMe() {
   const $ = i => document.getElementById(i); if (!$('tGiong')) return;
-  const coMay = !!giongViet;
   $('oGiong').checked = cai.giong; $('oTieng').checked = cai.tieng;
-  $('tGiong').textContent = coMay ? 'Máy này có giọng đọc tiếng Việt.' : maDoc && !maDoc.getVoices().length ? 'Chưa thấy danh sách giọng đọc của máy. Bấm Nghe thử để kiểm tra.'
-    : 'Máy này chưa có giọng đọc tiếng Việt. Bé vẫn chơi được: vật cần chạm sẽ tự nháy để gợi ý.';
+  $('tGiong').textContent = BeGiong.co() ? 'Giọng đọc đã thu sẵn, máy nào nghe cũng như nhau và nghe được cả khi mất mạng sau vài lần mở.' : 'Giọng đọc chưa có trên trang. Bé vẫn chơi được: vật cần chạm sẽ tự nháy để gợi ý.';
 }
 document.getElementById('dong').onclick = dongBang;
 bang.addEventListener('keydown', e => { if (e.key === 'Escape') dongBang(); });

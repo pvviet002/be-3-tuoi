@@ -168,77 +168,25 @@
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
+    <link rel="stylesheet" href="chung.css">
 <script src="tracker.js"></script>
+<script src="giong-ds.js"></script>
+<script src="giong.js"></script>
 </head>
-<body class="p-2 md:p-4 flex flex-col min-h-screen relative no-select">
-
-    <!-- Thanh công cụ -->
-    <div class="max-w-4xl mx-auto w-full mb-2.5 flex justify-between items-center z-20 relative gap-2">
-        <div class="flex items-center gap-1.5 md:gap-2">
-            <button onclick="goHome()" title="Về trang bìa" class="w-11 h-11 md:w-12 md:h-12 flex items-center justify-center bg-white text-xl md:text-2xl rounded-2xl shadow-[0_4px_0_0_#b9dcf7] border-2 border-sky-100 hover:bg-sky-50 btn-press">🏠</button>
-            <button onclick="toggleSound()" title="Bật/tắt âm thanh" class="w-11 h-11 md:w-12 md:h-12 flex items-center justify-center bg-white text-xl md:text-2xl rounded-2xl shadow-[0_4px_0_0_#b9dcf7] border-2 border-sky-100 hover:bg-sky-50 btn-press"><span id="sound-label">🔊</span></button>
-            <button onclick="toggleFullScreen()" title="Toàn màn hình" class="w-11 h-11 md:w-12 md:h-12 flex items-center justify-center bg-white text-xl md:text-2xl rounded-2xl shadow-[0_4px_0_0_#b9dcf7] border-2 border-sky-100 hover:bg-sky-50 btn-press"><span id="fullscreen-label">🔲</span></button>
-        </div>
-
-        <div class="bg-white px-4 py-2 md:px-5 rounded-2xl shadow-[0_4px_0_0_#b9dcf7] border-2 border-sky-100 flex items-center gap-1.5" title="Sao bé đã thu thập">
-            <span class="text-lg md:text-2xl">🌟</span>
-            <span id="star-display" class="font-extrabold text-amber-500 text-lg md:text-2xl">0</span>
-        </div>
-    </div>
+<body class="canh p-2 md:p-4 flex flex-col min-h-screen relative no-select" data-tro="chu">
 
     <!-- SÂN KHẤU CHÍNH -->
     <div class="max-w-4xl mx-auto w-full flex-grow relative z-10 garden-stage flex flex-col">
 
-        <!-- ── Bối cảnh vườn (SVG nền, chung cho mọi màn) ── -->
-        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-            <!-- Cầu vồng -->
-            <g opacity="0.55">
-                <path d="M 490 250 A 210 210 0 0 1 910 250" fill="none" stroke="#ff8fab" stroke-width="22"/>
-                <path d="M 512 250 A 188 188 0 0 1 888 250" fill="none" stroke="#ffd166" stroke-width="22"/>
-                <path d="M 534 250 A 166 166 0 0 1 866 250" fill="none" stroke="#8ce99a" stroke-width="22"/>
-                <path d="M 556 250 A 144 144 0 0 1 844 250" fill="none" stroke="#74c0fc" stroke-width="22"/>
-            </g>
-            <!-- Mặt trời -->
-            <g transform="translate(90, 84)">
-                <g class="sun-spin">
-                    <g stroke="#ffd43b" stroke-width="9" stroke-linecap="round" opacity="0.9">
-                        <line x1="0" y1="-58" x2="0" y2="-70"/><line x1="0" y1="58" x2="0" y2="70"/>
-                        <line x1="-58" y1="0" x2="-70" y2="0"/><line x1="58" y1="0" x2="70" y2="0"/>
-                        <line x1="-41" y1="-41" x2="-50" y2="-50"/><line x1="41" y1="41" x2="50" y2="50"/>
-                        <line x1="-41" y1="41" x2="-50" y2="50"/><line x1="41" y1="-41" x2="50" y2="-50"/>
-                    </g>
-                </g>
-                <circle r="44" fill="#ffe066"/>
-                <circle r="44" fill="url(#sunshine)"/>
-                <circle cx="-14" cy="-4" r="5" fill="#7a5c00"/>
-                <circle cx="14" cy="-4" r="5" fill="#7a5c00"/>
-                <path d="M -12 12 Q 0 22 12 12" stroke="#7a5c00" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-                <circle cx="-24" cy="8" r="6" fill="#ffb3c1" opacity="0.9"/>
-                <circle cx="24" cy="8" r="6" fill="#ffb3c1" opacity="0.9"/>
-            </g>
-            <defs>
-                <radialGradient id="sunshine" cx="0.35" cy="0.3" r="0.9">
-                    <stop offset="0%" stop-color="#fff7cc"/>
-                    <stop offset="60%" stop-color="#ffe066" stop-opacity="0"/>
-                </radialGradient>
-            </defs>
-            <!-- Đồi cỏ -->
-            <ellipse cx="150" cy="640" rx="420" ry="180" fill="#8ddd8d"/>
-            <ellipse cx="680" cy="660" rx="460" ry="200" fill="#7ed67e"/>
-            <ellipse cx="400" cy="700" rx="560" ry="200" fill="#6fcf6f"/>
-            <!-- Hoa cỏ -->
-            <g font-size="30">
-                <text x="60" y="560">🌷</text>
-                <text x="710" y="545">🌼</text>
-                <text x="200" y="590">🌱</text>
-                <text x="590" y="588">🍄</text>
-                <text x="360" y="565" font-size="24">🌸</text>
-            </g>
-        </svg>
-
-        <!-- Mây trôi -->
-        <div class="absolute top-[6%] text-5xl opacity-90 pointer-events-none cloud-move" style="animation-duration: 55s;">☁️</div>
-        <div class="absolute top-[16%] text-3xl opacity-75 pointer-events-none cloud-move" style="animation-duration: 80s; animation-delay: -35s;">☁️</div>
+        <!-- Thanh công cụ -->
+        <div class="hud">
+            <div class="hud-group">
+                <button onclick="goHome()" class="icon-btn" id="btn-home"></button>
+                <button onclick="toggleSound()" class="icon-btn" id="btn-sound" title="Bật/tắt âm thanh" aria-label="Bật tắt âm thanh"><span id="sound-label">🔊</span></button>
+                <button onclick="toggleFullScreen()" class="icon-btn" id="btn-fs" title="Toàn màn hình" aria-label="Toàn màn hình"><span id="fs-label">⛶</span></button>
+            </div>
+            <div class="star-chip" title="Sao bé đã thu thập"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z" fill="#FFCB3D" stroke="#F5A700" stroke-width="1.4" stroke-linejoin="round"/></svg><span id="star-display">0</span></div>
+        </div>
 
         <!-- ═══════ MÀN HÌNH TRANG BÌA ═══════ -->
         <div id="screen-home" class="relative z-10 flex-grow flex flex-col items-center justify-center p-4">
@@ -266,10 +214,10 @@
                 </svg>
             </div>
 
-            <h1 class="text-3xl md:text-6xl font-extrabold tracking-wide mt-2 mb-1 text-center bounce-in text-pink-400 sticker-text-lg" style="animation-delay: 0.2s;">
+            <h1 class="text-3xl md:text-6xl font-extrabold tracking-wide mt-2 mb-1 text-center bounce-in title" style="animation-delay: 0.2s;">
                 VƯỜN CHỮ VUI VẺ
             </h1>
-            <p class="text-sky-600 font-bold text-sm md:text-xl mb-7 bounce-in text-center sticker-text" style="animation-delay: 0.25s">✨ Bé học 29 chữ cái tiếng Việt ✨</p>
+            <p class="subtitle font-bold text-sm md:text-xl mb-7 bounce-in text-center" style="animation-delay: 0.25s">Bé học 29 chữ cái tiếng Việt</p>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 w-full max-w-2xl">
                 <button onclick="openExplore()" class="btn-press bounce-in bg-gradient-to-b from-sky-300 to-sky-500 border-[5px] border-white rounded-[2rem] p-5 md:p-7 shadow-[0_9px_0_0_#0284c7,0_16px_26px_rgba(56,150,250,0.4)] text-white text-center" style="animation-delay: 0.3s">
@@ -285,7 +233,7 @@
                 </button>
             </div>
 
-            <p class="mt-6 text-white font-bold text-xs md:text-sm bounce-in text-center bg-emerald-500/70 px-4 py-1.5 rounded-full border-2 border-white/60" style="animation-delay: 0.5s">💡 Nhớ bật loa để bé nghe cô đọc chữ nhé!</p>
+            <p class="mt-6 text-white font-bold text-xs md:text-sm bounce-in text-center bg-emerald-500/70 px-4 py-1.5 rounded-full border-2 border-white/60" style="animation-delay: 0.5s">💡 Nhớ bật loa để bé nghe thầy đọc chữ nhé!</p>
         </div>
 
         <!-- ═══════ MÀN HÌNH KHÁM PHÁ ═══════ -->
@@ -339,7 +287,7 @@
         <!-- Huy hiệu khen lớn -->
         <div id="praise-badge" class="absolute left-1/2 top-1/2 z-[70] pointer-events-none hidden">
             <div class="bg-gradient-to-b from-yellow-300 to-orange-400 text-white font-extrabold text-2xl md:text-4xl px-7 py-4 rounded-3xl border-4 border-white shadow-[0_0_35px_rgba(250,204,21,0.9)] whitespace-nowrap text-center" style="text-shadow: 0 2px 0 rgba(0,0,0,0.15);">
-                <span id="praise-text">🌟 con giỏi quá! 🌟</span>
+                <span id="praise-text">🌟 Bé giỏi quá! 🌟</span>
             </div>
         </div>
 
@@ -464,7 +412,7 @@
         function toggleSound() {
             soundOn = !soundOn;
             document.getElementById('sound-label').innerText = soundOn ? '🔊' : '🔇';
-            if (!soundOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+            if (!soundOn) BeGiong.im();
             if (soundOn) { ensureAudio(); sfxClick(); }
             saveSetting('abc-sound', soundOn ? '1' : '0');
         }
@@ -474,31 +422,8 @@
         function loadSetting(key) { try { return localStorage.getItem(key); } catch(e) { return null; } }
 
         // ══════════ GIỌNG ĐỌC TIẾNG VIỆT ══════════
-        function playTTS(text) {
-            return new Promise(resolve => {
-                if (soundOn && 'speechSynthesis' in window) {
-                    window.speechSynthesis.cancel();
-                    const u = new SpeechSynthesisUtterance(text);
-                    u.lang = 'vi-VN';
-                    u.rate = 0.85;
-                    u.pitch = 1.15;
-
-                    const voices = window.speechSynthesis.getVoices();
-                    const viVoice = voices.find(v => v.lang === 'vi-VN' && v.name.includes('Premium')) || voices.find(v => v.lang === 'vi-VN');
-                    if (viVoice) u.voice = viVoice;
-
-                    u.onend = resolve;
-                    u.onerror = resolve;
-                    window.speechSynthesis.speak(u);
-                    setTimeout(resolve, 7000);
-                } else {
-                    setTimeout(resolve, soundOn ? 800 : 200);
-                }
-            });
-        }
-
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.onvoiceschanged = function() { window.speechSynthesis.getVoices(); };
+        function playTTS(text) {   // giong.js phát câu thu sẵn
+            return new Promise(resolve => { if (soundOn) BeGiong.noi(text, resolve); else setTimeout(resolve, 200); });
         }
 
         // ══════════ 29 CHỮ CÁI TIẾNG VIỆT ══════════
@@ -543,6 +468,9 @@
             { bg: 'linear-gradient(180deg, #8be398, #51cf66)', text: '#2b8a3e', border: '#69db7c', shadow: '#40c057' },
             { bg: 'linear-gradient(180deg, #ffb37e, #ff922b)', text: '#c2410c', border: '#ffa94d', shadow: '#f76707' }
         ];
+        /* Mỗi chữ chỉ cần ba câu thu sẵn, dùng lại ở mọi màn */
+        function cauChu(L) { return `Đây là chữ ${L.sound}. Chữ ${L.sound} trong từ ${L.word.toLowerCase()}.`; }
+        function cauTim(L) { return `Bé hãy tìm chữ ${L.sound} nhé! Chữ ${L.sound} trong từ ${L.word.toLowerCase()}.`; }
         function styleOf(i) { return CARD_STYLES[i % CARD_STYLES.length]; }
 
         // ══════════ TRẠNG THÁI ══════════
@@ -580,7 +508,7 @@
 
         function goHome() {
             ensureAudio(); sfxClick();
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            BeGiong.im();
             closeDetail();
             showScreen('home');
         }
@@ -611,7 +539,7 @@
         function openExplore() {
             ensureAudio(); sfxClick();
             showScreen('explore');
-            playTTS('con chạm vào chữ nào cũng được nhé!');
+            playTTS('Bé chạm vào chữ nào cũng được nhé!');
         }
 
         function openDetail(i) {
@@ -653,7 +581,7 @@
 
         function readDetail() {
             const L = LETTERS[detailIndex];
-            playTTS(`Chữ ${L.sound}! ${L.sound}, như trong từ ${L.word}!`);
+            playTTS(cauChu(L));
         }
 
         function detailNav(dir) {
@@ -666,7 +594,7 @@
             const overlay = document.getElementById('letter-detail');
             overlay.classList.add('hidden');
             overlay.classList.remove('flex');
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            BeGiong.im();
         }
 
         // ══════════ CHẾ ĐỘ 2: TÌM CHỮ CÁI ══════════
@@ -737,17 +665,17 @@
             document.getElementById('quiz-prompt').innerText = 'Tìm chữ ' + L.up + ' nào!';
 
             const intro = isFirst ? 'Cùng chơi tìm chữ nhé! ' : '';
-            playTTS(`${intro}con hãy tìm chữ ${L.sound}! Chữ ${L.sound} trong từ ${L.word}.`);
+            playTTS(`${intro}${cauTim(L)}`);
         }
 
         function repeatQuizQuestion() {
             if (quizAnswer === null) return;
             ensureAudio(); sfxClick();
             const L = LETTERS[quizAnswer];
-            playTTS(`con hãy tìm chữ ${L.sound}! Chữ ${L.sound} trong từ ${L.word}.`);
+            playTTS(cauTim(L));
         }
 
-        const PRAISES = ['Giỏi quá', 'Tuyệt vời', 'Đúng rồi', 'Hoan hô', 'Xuất sắc', 'Con thông minh quá'];
+        const PRAISES = ['Giỏi quá', 'Tuyệt vời', 'Đúng rồi', 'Hoan hô', 'Xuất sắc', 'Bé thông minh quá'];
 
         function answerQuiz(idx, cardEl) {
             if (quizLocked) return;
@@ -799,7 +727,7 @@
                     confetti({ particleCount: 140, spread: 140, origin: { y: 0.4 }, zIndex: 110, colors: ['#fbbf24', '#f472b6', '#a78bfa', '#4ade80'] });
                 }
 
-                playTTS(`${praise}! Chữ ${L.sound}. ${L.sound} như trong từ ${L.word}!`).then(() => {
+                playTTS(`${praise}! ${cauChu(L)}`).then(() => {
                     setTimeout(() => nextQuizQuestion(), bigParty ? 700 : 300);
                 });
 
@@ -811,7 +739,7 @@
                 cardEl.classList.add('wiggle');
 
                 const wrongL = LETTERS[idx];
-                playTTS(`Đây là chữ ${wrongL.sound}. Con thử tìm chữ ${L.sound} lần nữa nhé!`);
+                playTTS(`Đây là chữ ${wrongL.sound}. Bé hãy tìm chữ ${L.sound} nhé!`);
             }
         }
 
@@ -843,5 +771,6 @@
             });
         });
     </script>
+    <script src="chung.js"></script>
 </body>
 </html>

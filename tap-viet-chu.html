@@ -6,7 +6,7 @@
 <title>Tập Viết Chữ — Bé tô theo nét chữ cái</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0EA5A4">
+<meta name="theme-color" content="#8ED1FF">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--p:#0E9F9E;--p-deep:#0B6F6E;--edge:#B5E4E2;--leaf:#2E9A64;--sun:#FFCB3D;--ink:#4A4458;--soft:#8B85A0;--berry:#E84D89}
@@ -66,9 +66,12 @@ h1{font-size:clamp(1.3rem,5vw,2rem);color:var(--p-deep);text-shadow:0 2px 0 #fff
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <link rel="stylesheet" href="fit.css">
+<link rel="stylesheet" href="chung.css">
 <script src="tracker.js"></script>
+<script src="giong-ds.js"></script>
+<script src="giong.js"></script>
 </head>
-<body class="trace">
+<body class="san trace" data-tro="vietchu">
 <main class="stage">
   <div class="bar">
     <a class="btn" href="index.html" id="home" aria-label="Về trang chủ">🏠 Về nhà</a>
@@ -115,17 +118,8 @@ const LETTERS = [['A','a','a'],['Ă','ă','á'],['Â','â','ớ'],['B','b','bờ
 let muted = false, mode = 'upper', cur = null, strokes = [], si = 0, finished = false, demoing = false, down = false, score = 0, lastP = null;
 try { muted = localStorage.getItem('letterMuted') === '1'; } catch(e){}
 
-/* ── Giọng đọc + tiếng bíp ── */
-let viVoice = null;
-function loadVoice(){ viVoice = (speechSynthesis.getVoices()||[]).find(v=>/^vi/i.test(v.lang)) || null; }
-if ('speechSynthesis' in window){ loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
-function say(text){
-  if (muted || !('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'vi-VN'; if (viVoice) u.voice = viVoice; u.rate = .8; u.pitch = 1.2;
-  speechSynthesis.speak(u);
-}
+/* ── Giọng đọc: giong.js phát câu thu sẵn ── */
+function say(text, onend){ if (muted) { if (onend) onend(); return; } BeGiong.noi(text, onend); }
 let ac = null;
 function beep(freq){
   if (muted) return;
@@ -167,14 +161,14 @@ function show(name){
   $('back').classList.toggle('hidden', name === 'pick');
   $('home').classList.toggle('hidden', name !== 'pick');
   $('score').classList.toggle('hidden', name !== 'play');
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  BeGiong.im();
   if (name === 'pick') renderPick();
 }
 $('back').onclick = () => show('pick');
 
 /* ── Dựng khung viết: đo nét, thu phóng cho vừa khung, rồi vẽ ── */
 function el(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || $('svg')).appendChild(e); return e; }
-const QUESTION = ch => 'Bé viết chữ ' + nameOf(ch)[2] + (mode === 'upper' ? ' in hoa' : ' in thường') + ' nhé!';        // câu đọc
+const QUESTION = ch => 'Bé viết chữ ' + (mode === 'upper' ? 'in hoa' : 'in thường') + ' nhé! Đây là chữ ' + nameOf(ch)[2] + '.';        // câu đọc
 const SHOWN = ch => 'Bé viết chữ ' + ch + ' (' + nameOf(ch)[2] + ') nhé!';                                                    // câu hiện trên màn hình
 function openLetter(ch){
   cur = ch; finished = false; si = 0; down = false; demoing = false; lastP = null;
@@ -280,11 +274,11 @@ function success(){
     s.style.setProperty('--dx', (Math.random()*300 - 150) + 'px'); s.style.setProperty('--dy', (Math.random()*-260 - 20) + 'px');
     document.body.appendChild(s); setTimeout(() => s.remove(), 1200);
   }
-  say(p + ' Bé đã viết được chữ ' + nameOf(cur)[2] + '.');
+  say(p + ' Bé đã viết được rồi! Đây là chữ ' + nameOf(cur)[2] + '.');
 }
 
 /* ── Nút: xem mẫu, viết lại, chữ tiếp theo ── */
-function resetStrokes(){ if ('speechSynthesis' in window) speechSynthesis.cancel(); strokes.forEach(s => { s.idx = 0; s.prog.setAttribute('stroke-dashoffset', s.len); }); si = 0; $('head').setAttribute('cx', -10); }
+function resetStrokes(){ BeGiong.im(); strokes.forEach(s => { s.idx = 0; s.prog.setAttribute('stroke-dashoffset', s.len); }); si = 0; $('head').setAttribute('cx', -10); }
 function hideStarts(){ strokes.forEach((_, i) => $('start' + i).style.display = 'none'); }
 function showStarts(){ strokes.forEach((_, i) => $('start' + i).style.display = i === 0 ? '' : 'none'); }
 $('demo').onclick = () => {
@@ -310,9 +304,10 @@ $('next').onclick = () => { const i = LETTERS.findIndex(l => l[caseIdx()] === cu
 $('ask').onclick = () => say(QUESTION(cur) + ' Đặt ngón tay vào chấm xanh rồi kéo theo đường chấm.');
 
 function renderMute(){ $('mute').textContent = muted ? '🔇 Âm thanh: Tắt' : '🔊 Âm thanh: Bật'; $('mute').setAttribute('aria-pressed', muted); }
-$('mute').onclick = () => { muted = !muted; try { localStorage.setItem('letterMuted', muted ? '1' : '0'); } catch(e){}; if (muted && 'speechSynthesis' in window) speechSynthesis.cancel(); renderMute(); };
+$('mute').onclick = () => { muted = !muted; try { localStorage.setItem('letterMuted', muted ? '1' : '0'); } catch(e){}; if (muted) BeGiong.im(); renderMute(); };
 renderMute(); show('pick');
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
+<script src="chung.js"></script>
 </body>
 </html>

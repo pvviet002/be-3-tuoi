@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Bé ghép bóng - Bé Vui Học</title>
+    <title>Ghép Hình — Sân Chơi Của Bé</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#8ED1FF">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
     <script src="vendor/react.production.min.js"></script>
     <script src="vendor/react-dom.production.min.js"></script>
     <link rel="stylesheet" href="vendor/tailwind.css">
@@ -19,11 +23,15 @@
         .animate-spin-slow { animation: spin-slow 8s linear infinite; }
         .animate-shake { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
     </style>
+    <link rel="stylesheet" href="chung.css">
 <script src="tracker.js"></script>
+<script src="giong-ds.js"></script>
+<script src="giong.js"></script>
 </head>
-<body>
+<body class="ghep" data-tro="ghep">
     <div id="root"></div>
 
     <script src="vendor/ghep_hinh.js"></script>
+    <script src="chung.js"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
 <title>Bé Học Tiếng Anh — Từ vựng quen thuộc</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#F0506E">
+<meta name="theme-color" content="#8ED1FF">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--co:#F0506E;--co-deep:#C93A57;--leaf-deep:#2E9A64;--sun:#FFCB3D;--ink:#4A4458;--soft:#8B85A0;--edge:#F2C4CD}
@@ -98,9 +98,12 @@ h1{font-size:clamp(1.3rem,5vw,2rem);color:var(--co-deep);text-shadow:0 2px 0 #ff
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <link rel="stylesheet" href="fit.css">
+<link rel="stylesheet" href="chung.css">
 <script src="tracker.js"></script>
+<script src="giong-ds.js"></script>
+<script src="giong.js"></script>
 </head>
-<body>
+<body class="san" data-tro="anh">
 <main class="stage">
   <div class="bar">
     <a class="btn" href="index.html" id="home" aria-label="Về trang chủ">🏠 Về nhà</a>
@@ -174,7 +177,7 @@ const TOPICS = [
   { name:'Con vật',   icon:'🐶', words:[['dog','🐶','con chó'],['cat','🐱','con mèo'],['bird','🐦','con chim'],['fish','🐟','con cá'],['duck','🦆','con vịt'],['cow','🐮','con bò'],['pig','🐷','con heo'],['rabbit','🐰','con thỏ']] },
   { name:'Đồ ăn',     icon:'🍎', words:[['apple','🍎','quả táo'],['banana','🍌','quả chuối'],['orange','🍊','quả cam'],['milk','🥛','sữa'],['egg','🥚','quả trứng'],['bread','🍞','bánh mì'],['water','💧','nước'],['cake','🍰','bánh ngọt']] },
   { name:'Số đếm',    icon:'🔢', words:[['one','1️⃣','số một'],['two','2️⃣','số hai'],['three','3️⃣','số ba'],['four','4️⃣','số bốn'],['five','5️⃣','số năm'],['six','6️⃣','số sáu'],['seven','7️⃣','số bảy'],['eight','8️⃣','số tám'],['nine','9️⃣','số chín'],['ten','🔟','số mười']] },
-  { name:'Gia đình',  icon:'👨‍👩‍👧', words:[['mom','👩','mẹ'],['dad','👨','bố'],['baby','👶','em bé'],['grandma','👵','bà'],['grandpa','👴','ông'],['brother','👦','anh/em trai'],['sister','👧','chị/em gái'],['friend','🧒','bạn']] },
+  { name:'Gia đình',  icon:'👨‍👩‍👧', words:[['mom','👩','mẹ'],['dad','👨','bố'],['baby','👶','em bé'],['grandma','👵','bà'],['grandpa','👴','ông'],['brother','👦','anh, em trai'],['sister','👧','chị, em gái'],['friend','🧒','bạn']] },
   { name:'Cảm xúc',   icon:'😊', words:[['happy','😊','vui'],['sad','😢','buồn'],['angry','😠','giận'],['scared','😨','sợ'],['sleepy','😴','buồn ngủ'],['surprised','😮','ngạc nhiên'],['excited','🤩','hào hứng'],['hungry','🤤','đói bụng']] },
   { name:'Cơ thể',    icon:'🖐️', words:[['eye','👁️','mắt'],['ear','👂','tai'],['nose','👃','mũi'],['mouth','👄','miệng'],['hand','✋','bàn tay'],['foot','🦶','bàn chân'],['tooth','🦷','răng'],['heart','❤️','trái tim']] },
   { name:'Hoạt động', icon:'🏃', words:[['eat','🍽️','ăn'],['drink','🥤','uống'],['sleep','🛌','ngủ'],['bath','🛁','tắm'],['wash','🧼','rửa tay'],['play','🧸','chơi'],['run','🏃','chạy'],['read','📚','đọc sách']] },
@@ -189,26 +192,8 @@ const $ = id => document.getElementById(id);
 let muted = false, score = 0, current = null, locked = false, recent = [];
 try { muted = localStorage.getItem('englishMuted') === '1'; } catch(e){}
 
-/* ── Giọng đọc: tiếng Anh cho từ vựng, tiếng Việt cho nghĩa ── */
-let enVoice = null, viVoice = null;
-function loadVoices(){
-  const v = speechSynthesis.getVoices() || [];
-  enVoice = v.find(x=>/^en[-_]US/i.test(x.lang)) || v.find(x=>/^en/i.test(x.lang)) || null;
-  viVoice = v.find(x=>/^vi/i.test(x.lang)) || null;
-}
-if ('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
-/* parts: [[văn bản, 'en-US' | 'vi-VN'], ...] đọc lần lượt; onend gọi khi đọc xong (hoặc ngay nếu tắt tiếng) */
-function sayParts(parts, onend){
-  if (muted || !('speechSynthesis' in window)) { if (onend) onend(); return; }
-  speechSynthesis.cancel();
-  parts.forEach((p, i) => {
-    const u = new SpeechSynthesisUtterance(p[0]);
-    u.lang = p[1]; const v = p[1]==='en-US' ? enVoice : viVoice; if (v) u.voice = v;
-    u.rate = p[1]==='en-US' ? .75 : .85; u.pitch = 1.15;
-    if (onend && i === parts.length-1) u.onend = onend;
-    speechSynthesis.speak(u);
-  });
-}
+/* ── Giọng đọc: giong.js. parts: [[văn bản, 'en-US' | 'vi-VN'], ...] đọc lần lượt; onend gọi khi đọc xong (hoặc ngay nếu tắt tiếng) ── */
+function sayParts(parts, onend){ if (muted) { if (onend) onend(); return; } BeGiong.chuoi(parts.map(p => [p[0], p[1].slice(0, 2)]), onend); }
 let ac = null;
 function beep(ok){
   if (muted) return;
@@ -229,7 +214,7 @@ function show(name){
   $('back').classList.toggle('hidden', name === 'menu');
   $('home').classList.toggle('hidden', name !== 'menu');
   $('score').classList.toggle('hidden', name !== 'quiz' && name !== 'count');
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  BeGiong.im();
 }
 $('back').onclick = () => show('menu');
 
@@ -315,7 +300,7 @@ function answer(btn, ok){
 }
 $('ask').onclick = () => { if (current) sayParts([[current[0],'en-US'],[current[0],'en-US']]); };
 function openQuizPicker(){
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  BeGiong.im();
   $('qplay').classList.add('hidden'); $('qpick').classList.remove('hidden');
   const all = `<button class="chip all" data-i="-1">🎲 Tất cả (${unlockedTopics()} chủ đề đã mở)</button>`;
   $('qchips').innerHTML = all + TOPICS.map((t,i)=>`<button class="chip" data-i="${i}">${t.icon} ${t.name}</button>`).join('');
@@ -426,7 +411,7 @@ $('cask').onclick = () => { if (cthing) sayParts(cQuestion()); };
 $('autocount').onclick = autoCount;
 function openCountPicker(){
   clearCountTimers();
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  BeGiong.im();
   $('cplay').classList.add('hidden'); $('cpick').classList.remove('hidden');
   $('cchips').innerHTML = '<button class="chip all" data-i="-1">🎲 Tất cả</button>' +
     COUNT_THEMES.map((t,i)=>`<button class="chip" data-i="${i}">${t.icon} ${t.name}</button>`).join('');
@@ -442,9 +427,10 @@ $('cchange').onclick = openCountPicker;
 $('go-count').onclick = () => { show('count'); openCountPicker(); };
 
 function renderMute(){ $('mute').textContent = muted ? '🔇 Âm thanh: Tắt' : '🔊 Âm thanh: Bật'; $('mute').setAttribute('aria-pressed', muted); }
-$('mute').onclick = () => { muted = !muted; try{localStorage.setItem('englishMuted', muted?'1':'0');}catch(e){}; if (muted && 'speechSynthesis' in window) speechSynthesis.cancel(); renderMute(); };
+$('mute').onclick = () => { muted = !muted; try{localStorage.setItem('englishMuted', muted?'1':'0');}catch(e){}; if (muted) BeGiong.im(); renderMute(); };
 renderMute(); show('menu');
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
+<script src="chung.js"></script>
 </body>
 </html>
