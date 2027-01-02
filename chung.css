@@ -152,7 +152,9 @@ body.san{background:var(--nen-trang);color:var(--muc);min-height:100vh;min-heigh
   .san.trace .stage:not(:has(#play.hidden))>.c-vuon{display:none}
 }
 @media (max-height:640px) and (orientation:portrait){.san.trace .stage:not(:has(#play.hidden))>.c-tho{display:none}}
-@media (orientation:landscape){.san.trace .stage{--co-dat:16px;--co-tho:64px}.san.trace .stage>.c-vuon{display:none}}
+@media (orientation:landscape){.san.trace .stage{--co-dat:4px;--co-tho:64px}.san.trace .stage>.c-vuon{display:none}
+  .san.trace .stage:not(:has(#play.hidden))>.c-tho{left:auto;right:18px}}   /* đang viết: thỏ đứng bên phải, không đè lên khung chữ */
+@media (orientation:landscape) and (min-height:641px) and (max-height:860px){.san:not(.trace) .stage{--co-dat:110px}}
 
 /* ═══ 4. Ba trò có cảnh riêng (Đếm, Sắp Xếp, Học Chữ) ═══ */
 body.canh{background:var(--nen-trang)}
