@@ -7,7 +7,7 @@
   var GAMES = {
     'bai-bien': 'Bãi Biển Của Bé', 'nong-trai': 'Nông Trại Của Bé',
     'hoc-chu': 'Học Chữ Cái', 'be-hoc-dem': 'Đếm Cùng Bé', 'be-phan-loai': 'Sắp Xếp Vui Vẻ',
-    'hoc-do-vat': 'Bé Học Đồ Vật', 'tieng-con-vat': 'Tiếng Con Vật', 'hoc-mau': 'Học Màu Sắc', 'hinh-khoi': 'Hình Khối', 'hoc-tieng-anh': 'Bé Học Tiếng Anh', 'so-vui': 'Số Vui', 'tap-viet-so': 'Tập Viết Số', 'tap-viet-chu': 'Tập Viết Chữ', 'tap-viet-abc': 'Tập Viết ABC', 'ghep_hinh': 'Ghép Hình', 'do_vat': 'Toán Câu Cá'
+    'hoc-do-vat': 'Bé Học Đồ Vật', 'tieng-con-vat': 'Tiếng Con Vật', 'hoc-mau': 'Học Màu Sắc', 'hinh-khoi': 'Hình Khối', 'hoc-tieng-anh': 'Bé Học Tiếng Anh', 'so-vui': 'Số Vui', 'tap-viet-so': 'Tập Viết Số', 'tap-viet-chu': 'Tập Viết Chữ', 'tap-viet-abc': 'Tập Viết ABC', 'lat-the': 'Lật Thẻ','ghep_hinh': 'Ghép Hình', 'do_vat': 'Toán Câu Cá'
   };
   function load(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -30,7 +30,7 @@
   }
 
   /* Tiến độ học: mức độ khó đã mở khóa + số sao tích lũy. Lịch sử chơi (bePlay) và cài đặt phụ huynh không nằm ở đây. */
-  var LEVEL_KEYS = ['chu-correct', 'doVatCorrect', 'animalCorrect', 'colorCorrect', 'shapeCorrect', 'englishCorrect', 'englishCount', 'numberCorrect', 'writeDone', 'letterDone', 'abcDone'];
+  var LEVEL_KEYS = ['chu-correct', 'doVatCorrect', 'animalCorrect', 'colorCorrect', 'shapeCorrect', 'englishCorrect', 'englishCount', 'numberCorrect', 'writeDone', 'letterDone', 'abcDone', 'memoryPairs'];
   var STAR_KEYS = ['abc-stars', 'count-stars', 'sort-stars'];
   LEVEL_KEYS.push('baibien.muc', 'nongtrai.muc');   /* mức của từng trò trong hai bộ Bãi Biển, Nông Trại */
   function resetProgress() {
