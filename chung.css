@@ -146,7 +146,7 @@ body.san{background:var(--nen-trang);color:var(--muc);min-height:100vh;min-heigh
 }
 /* Trò tập viết: khung viết cần chỗ hơn cảnh. Đang viết trên điện thoại thì thỏ đứng cạnh tên trò, nhường chân trang cho nút */
 .san.trace .stage{gap:10px;--co-dat:110px}
-@media (max-height:899px) and (orientation:portrait){
+@media (max-height:999px) and (orientation:portrait){
   .san.trace .stage:not(:has(#play.hidden)){--co-dat:14px}
   .san.trace .stage:not(:has(#play.hidden))>.c-tho{bottom:auto;top:66px;left:8px;width:60px;height:60px}
   .san.trace .stage:not(:has(#play.hidden))>.c-vuon{display:none}
